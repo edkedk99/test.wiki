@@ -8,16 +8,20 @@ end comment
 *** Introduction
 
 comment
+
 Welcome to hledger, This file is where your financial history will be recorded.
 It is a plain text file, so it is easy to edit and manipulate, and you can use search and replace functionality in your text editor. There are many tools that helps to add transactions without editing this file, but it is good to learn it and later go to awesome-hledger fot some great tool!
+
 end comment
 
 *** Comments
 
 comment
+
 This file is a valid journal file. You will run commands on it.
 Everything after '#', '*' or '*' are comments, so they are not read by hledger, except in some cases to be discussed later.
 Also everything between "comment" and "end comment" are discarded by hledger, as used in this file
+
 end comment
 
 *** Some directives
@@ -25,7 +29,9 @@ end comment
 **** Currency
 
 comment
+
 To start configuring our journal, it is a good idea to define a default currency. Multiple currencies are possible but they are out of scope of this tutorial
+
 end comment
 
 D USD 1,000.00  *Format: D [Currency] [amountFormat]
@@ -33,6 +39,7 @@ D USD 1,000.00  *Format: D [Currency] [amountFormat]
 **** Accounts
 
 comment
+
 Declaring accounts is optional, but recommended to declare them using directives, or at least the main ones, as we are going to do now. Note the order they appear in the journal is the one that will apear in reports.
 
 Beside the name, we can declare its type according to accounting standards:
@@ -43,6 +50,7 @@ X=Expenses
 E=Equity
 
 Attention! Here and in some other places you may need at least 2 spaces, instead of 1
+
 end comment
 
 account Asset		*type:A                   
@@ -52,8 +60,10 @@ account Expenses	*type:X
 account Equity		*type:E
 
 comment
+
 Let's declare some other accounts, so they will appear in the desired order
 You can organize them in a tree structure using ':' to indicate a a parent-child relation account
+
 end comment
 
 account Asset:Cash
@@ -63,7 +73,9 @@ account Liabilities:Credit Card
 account Liabilities:Mortgage
 
 comment
+
 Possibly you will not start from scratch. You will want to import your data from a previous software that you want to adapt for the powerful hierachical account system hledger provides. For that we will use alias so that whenever hledger sees an old account, it will substitute for its new name. 
+
 end comment
 
 alias jpm=Asset:Bank:JP Morgan Chase                     *Format - alias OLD=NEW
@@ -72,12 +84,15 @@ alias visa=Liabilities:Credit Card:Visa Platinum         *Substitute 'visa' for 
 *** Initial Balance
 
 comment
+
 Now we will finally start adding transactions to our ledger. For that, you will need to understand the format. Don't worry if it seems complicated. You will quickly be used to it, and hledger offers some great tools to make that process easier with an interactive filling app with autocomplete and tools to automatically import data from your bank or any other source. It may even automatically fill the data for you if it finds a similar older transaction!
 
 A transaction is a financial event that has multiple posting showing where the money came and where it goes to. The main property of a transaction is that it always need to balance, or in other words, it values should sum 0. This property is called 'double-entry accounting'. It may seem hard to use, but hledger uses some ingenious approach that makes it almost as simple as a regular 'single-entry-accounting' that you may be used to do.
 
-*Our first transaction will be the initial balances each account has one day before we effectively register transaction.
-*A good practice is to have one file for each year. Let's do it for 2023, so the date will be 31th, December 2022.
+end comment
+
+; Our first transaction will be the initial balances each account has one day before we effectively register transaction.
+; A good practice is to have one file for each year. Let's do it for 2023, so the date will be 31th, December 2022.
 2022/12/31 Inicial Balance                               *Format - date description. Date format - YYYY/MM/DD
     Asset:Cash                                   300     *<-- This is a posting: Format -   account  amount
     *Attention! You need to indent postings with at least 2 spaces.
@@ -89,7 +104,9 @@ A transaction is a financial event that has multiple posting showing where the m
     Equity:Initial Balance                               *Why the amount is empty? See below
 
 comment
+
 Remember that them sum of the transaction postings should equals 0 (zero). That is aparentely not case, but in fact it is. We did an "implicit posting". Hledger considers a posting with empty amount to be the value needed so the transaction equals zero. In the case above, the implicit amount for "Equity:Initial Balance" is -7704.62.I could have made this amount explicit if I wanted, but if I do a mistake, hledger will complain, that's why it may be a good idea to let him to the sum for us.
+
 end comment
 
 *** First Transactions
