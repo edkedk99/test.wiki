@@ -1,36 +1,36 @@
-; * Hledger Beginner Tutorial
+** Hledger Beginner Tutorial
 
 comment
 TIP: If reading this file from emacs, activate the ledger-mode and visual-line mode
 For other editors, enable word wrap.
 end comment
 
-; ** Introduction
+*** Introduction
 
 comment
 Welcome to hledger, This file is where your financial history will be recorded.
 It is a plain text file, so it is easy to edit and manipulate, and you can use search and replace functionality in your text editor. There are many tools that helps to add transactions without editing this file, but it is good to learn it and later go to awesome-hledger fot some great tool!
 end comment
 
-; ** Comments
+*** Comments
 
 comment
 This file is a valid journal file. You will run commands on it.
-Everything after '#', ';' or '*' are comments, so they are not read by hledger, except in some cases to be discussed later.
+Everything after '#', '*' or '*' are comments, so they are not read by hledger, except in some cases to be discussed later.
 Also everything between "comment" and "end comment" are discarded by hledger, as used in this file
 end comment
 
-; ** Some directives
+*** Some directives
 
-; *** Currency
+**** Currency
 
 comment
 To start configuring our journal, it is a good idea to define a default currency. Multiple currencies are possible but they are out of scope of this tutorial
 end comment
 
-D USD 1,000.00  ; Format: D [Currency] [amountFormat]
+D USD 1,000.00  *Format: D [Currency] [amountFormat]
 
-; *** Accounts
+**** Accounts
 
 comment
 Declaring accounts is optional, but recommended to declare them using directives, or at least the main ones, as we are going to do now. Note the order they appear in the journal is the one that will apear in reports.
@@ -45,11 +45,11 @@ E=Equity
 Attention! Here and in some other places you may need at least 2 spaces, instead of 1
 end comment
 
-account Asset		; type:A                   
-account Liabilities	; type:L
-account Revenue		; type:R
-account Expenses	; type:X
-account Equity		; type:E
+account Asset		*type:A                   
+account Liabilities	*type:L
+account Revenue		*type:R
+account Expenses	*type:X
+account Equity		*type:E
 
 comment
 Let's declare some other accounts, so they will appear in the desired order
@@ -66,52 +66,52 @@ comment
 Possibly you will not start from scratch. You will want to import your data from a previous software that you want to adapt for the powerful hierachical account system hledger provides. For that we will use alias so that whenever hledger sees an old account, it will substitute for its new name. 
 end comment
 
-alias jpm=Asset:Bank:JP Morgan Chase                     ; Format - alias OLD=NEW
-alias visa=Liabilities:Credit Card:Visa Platinum         ; Substitute 'visa' for 'Liabilities:Credit Card:Visa Platinum'
+alias jpm=Asset:Bank:JP Morgan Chase                     *Format - alias OLD=NEW
+alias visa=Liabilities:Credit Card:Visa Platinum         *Substitute 'visa' for 'Liabilities:Credit Card:Visa Platinum'
 
-; ** Initial Balance
+*** Initial Balance
 
 comment
 Now we will finally start adding transactions to our ledger. For that, you will need to understand the format. Don't worry if it seems complicated. You will quickly be used to it, and hledger offers some great tools to make that process easier with an interactive filling app with autocomplete and tools to automatically import data from your bank or any other source. It may even automatically fill the data for you if it finds a similar older transaction!
 
 A transaction is a financial event that has multiple posting showing where the money came and where it goes to. The main property of a transaction is that it always need to balance, or in other words, it values should sum 0. This property is called 'double-entry accounting'. It may seem hard to use, but hledger uses some ingenious approach that makes it almost as simple as a regular 'single-entry-accounting' that you may be used to do.
 
-; Our first transaction will be the initial balances each account has one day before we effectively register transaction.
-; A good practice is to have one file for each year. Let's do it for 2023, so the date will be 31th, December 2022.
-2022/12/31 Inicial Balance                               ; Format - date description. Date format - YYYY/MM/DD
-    Asset:Cash                                   300     ; <-- This is a posting: Format -   account  amount
-    ; Attention! You need to indent postings with at least 2 spaces.
-    ;            It is needed at least 2 spaces between the account and the amount
-    Asset:Bank:JP Morgan Chase                  4800.81  ; <-- After a ';' it is comment. It needs 2 spaces from the amount
-    Asset:Bank:Weels Fargo                      2400.23  ; <-- more posting. A transaction can have mutiple postings!
-    Asset:Online Account:Apple Pay               120.34  ; <-- You don't need to declare accounts before using
-    Asset:Online Account:Paypal                   83,24  ; 
-    Equity:Initial Balance                               ; Why the amount is empty? See below
+*Our first transaction will be the initial balances each account has one day before we effectively register transaction.
+*A good practice is to have one file for each year. Let's do it for 2023, so the date will be 31th, December 2022.
+2022/12/31 Inicial Balance                               *Format - date description. Date format - YYYY/MM/DD
+    Asset:Cash                                   300     *<-- This is a posting: Format -   account  amount
+    *Attention! You need to indent postings with at least 2 spaces.
+    *It is needed at least 2 spaces between the account and the amount
+    Asset:Bank:JP Morgan Chase                  4800.81  *<-- After a '*' it is comment. It needs 2 spaces from the amount
+    Asset:Bank:Weels Fargo                      2400.23  *<-- more posting. A transaction can have mutiple postings!
+    Asset:Online Account:Apple Pay               120.34  *<-- You don't need to declare accounts before using
+    Asset:Online Account:Paypal                   83,24  *
+    Equity:Initial Balance                               *Why the amount is empty? See below
 
 comment
 Remember that them sum of the transaction postings should equals 0 (zero). That is aparentely not case, but in fact it is. We did an "implicit posting". Hledger considers a posting with empty amount to be the value needed so the transaction equals zero. In the case above, the implicit amount for "Equity:Initial Balance" is -7704.62.I could have made this amount explicit if I wanted, but if I do a mistake, hledger will complain, that's why it may be a good idea to let him to the sum for us.
 end comment
 
-; ** First Transactions
+*** First Transactions
 
 comment
 Finnaly we are going to add some real transactions. Take a look at the comments because they will introduce you to more great features that will help you to control your finances like never before.
 end comment
 
-; The description is split by a '|' symbol. What comes to the left is the payee and to the right is a note (transaction explanation)
-; This feature is optional, we will use it only when we have the payee information easely available or when we think it is important
-2018/01/03 Uncle Mario | New Year's Eve celebration drinks and snacks      ; Spliting what is the payee and the notes will help us to better analyze our spending
+*The description is split by a '|' symbol. What comes to the left is the payee and to the right is a note (transaction explanation)
+*This feature is optional, we will use it only when we have the payee information easely available or when we think it is important
+2018/01/03 Uncle Mario | New Year's Eve celebration drinks and snacks      *Spliting what is the payee and the notes will help us to better analyze our spending
     Asset:Bank:Weels Fargo                   -125.00                     
-    Expenses:Leisure:Events                                                ; Remember that positive 125.00 is implicit here
+    Expenses:Leisure:Events                                                *Remember that positive 125.00 is implicit here
 
-; We can add before the payee between parethesis a code that indentify the transaction. In this case it is the check number
-2018/01/10 (365727) Wallace Real Estate Corp | Monthly rental payment check  ; Add the code only if you find this information relevant. Usually it is not
-    Asset:Bank:JP Morgan                     -1850.00 USD  ; I don't need to inform the default currency explicitely. This is just to let you know we can.
+*We can add before the payee between parethesis a code that indentify the transaction. In this case it is the check number
+2018/01/10 (365727) Wallace Real Estate Corp | Monthly rental payment check  *Add the code only if you find this information relevant. Usually it is not
+    Asset:Bank:JP Morgan                     -1850.00 USD  *I don't need to inform the default currency explicitely. This is just to let you know we can.
     Expenses:Housing:Rental
 
 2018/01/15 Acme Group | Salary
     Asset:Bank:JP Morgan                        7200
-    Revenue:Salary                             -7200  ; This time I recorded an explicit amount, even if I didn't have to. Let's discuss how a Revenue can be negative
+    Revenue:Salary                             -7200  *This time I recorded an explicit amount, even if I didn't have to. Let's discuss how a Revenue can be negative
 
 comment
 As we discussed before, transactions must ALWAYS sum 0. Since the Revenue increased my balance at the bank, the other posting needs to be negative to balance the transaction.
@@ -127,29 +127,29 @@ $ hledger -f demo.hledger stats
 If you don't get an error, congratulations, you did your first transactions correctly!!!
 end comment
 
-; Your transaction goes after this line.
+*Your transaction goes after this line.
 
 
 
 
 
-; ** Credit card transactions
+*** Credit card transactions
 
-; The next transaction are expenses payed using a credit card. Note that the amount doesn't leave you account immediately. You will pay the bank later in the month, so it is an amount you OWE to the bank, in other words, a Liability.
-2018/01/16 Wesley Pub  ; I don't need either the code nor the payee
-    Liabilities:Credit Card:Visa Platinum       -150  ; I could have use only 'visa' as the account name because hledger would recognize as an alias defined above, but I preferred not. It is like a "substitute" for the Cash account it was a debit card.
-    Expenses:Leisure:Events                           ; Remember Expenses are positive, the opposite of Liabilities
+*The next transaction are expenses payed using a credit card. Note that the amount doesn't leave you account immediately. You will pay the bank later in the month, so it is an amount you OWE to the bank, in other words, a Liability.
+2018/01/16 Wesley Pub  *I don't need either the code nor the payee
+    Liabilities:Credit Card:Visa Platinum       -150  *I could have use only 'visa' as the account name because hledger would recognize as an alias defined above, but I preferred not. It is like a "substitute" for the Cash account it was a debit card.
+    Expenses:Leisure:Events                           *Remember Expenses are positive, the opposite of Liabilities
 
 2018/01/17 Calvin Klein
     Expenses:Products:Clothing                    80
-    Liabilities:Credit Card:Visa Platinum             ; It doesn't matter the posting order nor which of them is implicit
+    Liabilities:Credit Card:Visa Platinum             *It doesn't matter the posting order nor which of them is implicit
 
-2018/01/20 Visa | Invoice                             ; Paying the credit card invoice
-    Asset:Bank:JP Morgan                         -230 ; Payment decrease my bank balance
-    Liabilities:Credit Card:Visa Platinum             ; This account will go to zero after this payment, meaning I don't owe anything anymore to the bank 
+2018/01/20 Visa | Invoice                             *Paying the credit card invoice
+    Asset:Bank:JP Morgan                         -230 *Payment decrease my bank balance
+    Liabilities:Credit Card:Visa Platinum             *This account will go to zero after this payment, meaning I don't owe anything anymore to the bank 
 
 
-; ** First commands
+*** First commands
 
 comment
 Now we will start to see how hledger can help us to get a picture of our financial life by running some commands. In your terminal, set LEDGER_FILE variable to be this file path.
@@ -170,22 +170,22 @@ $ hledger balance "Expenses:" --pivot payee
 In february, we will learn some more advanced concepts. See comments on each transaction.
 end comment
 
-2018/02/03 ! (0345MX4) Peter's Plumbing | Fixed leaking in the bathroom  ; The '!' symbol means this transaction is pending. I didn't see it in the bank statement yet
-    Asset:Bank:Wells Fargo                       110                     ; Hledger also offers '*' symbol in the place of '!', meaning the transaction is cleared
+2018/02/03 ! (0345MX4) Peter's Plumbing | Fixed leaking in the bathroom  *The '!' symbol means this transaction is pending. I didn't see it in the bank statement yet
+    Asset:Bank:Wells Fargo                       110                     *Hledger also offers '*' symbol in the place of '!', meaning the transaction is cleared
     Expenses:Housing:Maintenance
 
-; ** Transactions and postings tag
+*** Transactions and postings tag
 
-; In the next transactions, we will use the comment to add some information that will not be discarded and used in a great feature called 'tags'
-2018/02/05 Uber | Driving Revenue    ; ride:Uber,  -> Tag Format - key:value, key:value, ...
+*In the next transactions, we will use the comment to add some information that will not be discarded and used in a great feature called 'tags'
+2018/02/05 Uber | Driving Revenue    *ride:Uber,  -> Tag Format - key:value, key:value, ...
     Asset:Bank:Wells Fargo                       180
     Revenue:Riding App
 
-2018/02/06 Lyft | Driving Revenue    ; ride:Lyft
+2018/02/06 Lyft | Driving Revenue    *ride:Lyft
     Asset:Bank:Wells Fargo                       120
     Revenue:Riding App
 
-2018/02/07 Texaco | Gas Refill       ; ride:Expenses
+2018/02/07 Texaco | Gas Refill       *ride:Expenses
     Asset:Online Account:Apple Pay             -78.37
     Expenses:Car:Gas
 
